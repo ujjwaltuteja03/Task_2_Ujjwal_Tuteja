@@ -22,7 +22,7 @@ export default function DesignSystemPage() {
   };
 
   return (
-    <main className="dsp">
+    <div className="dsp">
       <div className="dsp-head">
         <div>
           <h1>Design system</h1>
@@ -142,6 +142,6 @@ export default function DesignSystemPage() {
           <Alert tone="success" title="Approved">The client approved the script.</Alert>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

@@ -1,0 +1,52 @@
+.shell { min-height: 100vh; display: flex; }
+.shell-top { display: none; }
+
+.shell-side {
+  width: 232px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  display: flex; flex-direction: column;
+  padding: var(--s-5) var(--s-4);
+  background: var(--surface); border-right: 1px solid var(--border);
+}
+.shell-brand { font-size: var(--fs-lg); font-weight: 700; }
+.shell-side .shell-brand { margin-bottom: var(--s-5); }
+.shell-side nav { flex: 1; }
+.shell-label {
+  margin: var(--s-5) 0 var(--s-2);
+  font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
+}
+.shell-link {
+  display: block; padding: var(--s-2) var(--s-3); border-radius: var(--radius-sm);
+  color: var(--text-soft); text-decoration: none; font-size: var(--fs-sm); font-weight: 500;
+}
+.shell-link:hover { background: var(--surface-2); }
+.shell-link[aria-current="page"] { background: var(--accent-soft); color: var(--text); }
+
+.shell-foot { display: grid; gap: var(--s-2); padding-top: var(--s-4); border-top: 1px solid var(--border); }
+.shell-foot label { font-size: var(--fs-xs); color: var(--text-muted); }
+.shell-foot select {
+  min-height: 36px; padding: var(--s-2) var(--s-3);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+
+.shell-main { flex: 1; min-width: 0; }
+.page { max-width: 1000px; margin: 0 auto; padding: var(--s-6) var(--s-5) var(--s-7); }
+.page-head { margin-bottom: var(--s-5); }
+.page-note { color: var(--text-muted); margin-top: var(--s-2); }
+
+@media (max-width: 760px) {
+  .shell { flex-direction: column; }
+  .shell-top {
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 20;
+    padding: var(--s-3) var(--s-4);
+    background: var(--surface); border-bottom: 1px solid var(--border);
+  }
+  .shell-side {
+    display: none; position: static; width: auto; height: auto;
+    border-right: 0; border-bottom: 1px solid var(--border);
+  }
+  .shell-side.is-open { display: flex; }
+  .shell-side .shell-brand { display: none; }
+  .shell-link { padding: var(--s-3); }
+  .page { padding: var(--s-5) var(--s-4) var(--s-6); }
+}
