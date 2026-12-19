@@ -1,0 +1,15 @@
+.dsp { max-width: 960px; margin: 0 auto; padding: var(--s-6) var(--s-4) var(--s-7); }
+.dsp section { margin-top: var(--s-7); }
+.dsp h2 { margin-bottom: var(--s-2); }
+.dsp .dsp-note { color: var(--text-muted); margin-bottom: var(--s-4); }
+.dsp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s-4); }
+.dsp-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s-3); }
+.dsp-swatch { border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; font-size: var(--fs-xs); }
+.dsp-swatch i { display: block; height: 44px; }
+.dsp-swatch span { display: block; padding: var(--s-2); background: var(--surface); font-family: var(--mono); }
+.dsp-type { display: grid; grid-template-columns: 90px 1fr; gap: var(--s-3); align-items: baseline; padding: var(--s-2) 0; border-bottom: 1px solid var(--border); }
+.dsp-type code, .dsp-space code { font: var(--fs-xs) var(--mono); color: var(--text-muted); }
+.dsp-space { display: grid; grid-template-columns: 90px 1fr; gap: var(--s-3); align-items: center; padding: var(--s-1) 0; }
+.dsp-space i { display: block; height: 12px; background: var(--accent); border-radius: 2px; }
+.dsp-demo { display: grid; gap: var(--s-4); margin-bottom: var(--s-5); }
+.dsp-inline { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
