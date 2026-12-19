@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { TODAY, CLIENTS } from "../data/data.js";
-import { clientBundle, daysBetween } from "../data/selectors.js";
+import { clientBundle, daysBetween, dueLabel } from "../data/selectors.js";
 import { MODULES } from "../modules.js";
 import { useRole } from "../RoleContext.jsx";
 import { Alert, Button, Card, EmptyState, StatusTag, TableRow, Tabs } from "../design-system/index.js";
 import "./client-call.css";
+
 
 function when(at) {
   const d = daysBetween(TODAY, at);
@@ -14,13 +15,7 @@ function when(at) {
   return `${day}, ${time}`;
 }
 
-function asideFor(i) {
-  const late = i.due ? daysBetween(TODAY, i.due) : null;
-  if (late > 0) return `${late}d overdue`;
-  if (late === 0) return "Due today";
-  if (i.waitingOn === "client" && i.since) return `Quiet ${daysBetween(TODAY, i.since)}d`;
-  return late !== null ? `Due in ${-late}d` : "";
-}
+
 
 function ItemRow({ item }) {
   const onClient = item.waitingOn === "client";
@@ -32,7 +27,7 @@ function ItemRow({ item }) {
         title={item.title}
         meta={item.meta}
         tag={<StatusTag tone={onClient ? "client" : "us"}>{onClient ? "Waiting on client" : "Waiting on us"}</StatusTag>}
-        aside={asideFor(item)}
+        aside={dueLabel(item)}
       />
     </Link>
   );

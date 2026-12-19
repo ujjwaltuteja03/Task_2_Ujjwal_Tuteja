@@ -2,7 +2,8 @@ import { useNavigate } from "react-router-dom";
 import { MODULES } from "../modules.js";
 import { useRole } from "../RoleContext.jsx";
 import { Button, EmptyState } from "../design-system/index.js";
-import Stub from "./Stub.jsx";
+import ModuleList from "./ModuleList.jsx";
+import ClientsPage from "./ClientsPage.jsx";
 
 export default function ModulePage({ module }) {
   const { role } = useRole();
@@ -21,5 +22,5 @@ export default function ModulePage({ module }) {
       </div>
     );
   }
-  return <Stub title={module.label} />;
+  return module.id === "clients" ? <ClientsPage /> : <ModuleList module={module} />;
 }

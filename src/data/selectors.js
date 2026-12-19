@@ -95,3 +95,11 @@ export function clientBundle(clientId) {
     owesReply: last?.from === "client",
   };
 }
+
+export function dueLabel(i) {
+  const late = i.due ? daysBetween(TODAY, i.due) : null;
+  if (late > 0) return `${late}d overdue`;
+  if (late === 0) return "Due today";
+  if (i.waitingOn === "client" && i.since) return `Quiet ${daysBetween(TODAY, i.since)}d`;
+  return late !== null ? `Due in ${-late}d` : "";
+}

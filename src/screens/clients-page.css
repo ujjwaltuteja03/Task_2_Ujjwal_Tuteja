@@ -1,0 +1,5 @@
+.clients-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--s-4); }
+.clients-counts { display: flex; gap: var(--s-4); margin: var(--s-3) 0; font-size: var(--fs-sm); color: var(--text-soft); }
+.clients-counts strong { font-size: var(--fs-lg); color: var(--text); margin-right: 4px; }
+.clients-grid .page-note { margin: 0 0 var(--s-3); }
+.clients-grid a.ds-btn { text-decoration: none; }
