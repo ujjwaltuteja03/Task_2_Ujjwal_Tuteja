@@ -5,14 +5,8 @@ import Shell from "./layout/Shell.jsx";
 import Stub from "./screens/Stub.jsx";
 import ModulePage from "./screens/ModulePage.jsx";
 import DesignSystemPage from "./design-system/DesignSystemPage.jsx";
-
 import { attentionItems, clientBundle } from "./data/selectors.js";
-
-const att = attentionItems();
-console.log("attention:", att.length,
-  att.reduce((m, i) => ((m[i.module] = (m[i.module] || 0) + 1), m), {}));
-const b = clientBundle("sunrise-foods");
-console.log("sunrise:", { us: b.waitingOnUs.length, client: b.waitingOnClient.length, owesReply: b.owesReply });
+import Home from "./screens/Home.jsx";
 
 export default function App() {
   return (
@@ -20,7 +14,7 @@ export default function App() {
       <HashRouter>
         <Routes>
           <Route element={<Shell />}>
-            <Route index element={<Stub title="Home" />} />
+            <Route index element={<Home />} />
             <Route path="clients/:clientId/call" element={<Stub title="Before the client call" />} />
             {MODULES.map((m) => (
               <Route key={m.id} path={m.id} element={<ModulePage module={m} />} />
