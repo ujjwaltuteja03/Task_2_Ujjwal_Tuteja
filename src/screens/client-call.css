@@ -1,17 +1,12 @@
 .call-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s-4); flex-wrap: wrap; }
-.call-select {
-  min-height: 36px; padding: var(--s-2) var(--s-3);
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
-}
+
 
 .call-stack { display: grid; gap: var(--s-4); margin-top: var(--s-4); }
 .call-quote { margin: 0; font-size: var(--fs-md); line-height: var(--lh-body); }
 .call-by { margin-top: var(--s-2); font-size: var(--fs-sm); color: var(--text-muted); }
 
 .call-mods { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--s-3); }
-.call-mod { padding: var(--s-3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); }
-.call-mod strong { display: block; font-size: var(--fs-xl); line-height: var(--lh-tight); }
-.call-mod span { font-size: var(--fs-xs); color: var(--text-muted); }
+.call-count { font-size: var(--fs-xl); font-weight: 700; line-height: var(--lh-tight); }
 
 .call-body { margin-top: var(--s-5); }
 .call-section { margin-top: var(--s-5); }

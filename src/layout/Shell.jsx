@@ -46,7 +46,7 @@ export default function Shell() {
 
         <div className="shell-foot">
           <label htmlFor="view-as">View as</label>
-          <select id="view-as" value={role.id} onChange={(e) => setRoleId(e.target.value)}>
+          <select id="view-as" className="ds-input" value={role.id} onChange={(e) => setRoleId(e.target.value)}>
             {ROLES.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
           </select>
           <Button size="sm" onClick={toggleTheme}>Toggle theme</Button>

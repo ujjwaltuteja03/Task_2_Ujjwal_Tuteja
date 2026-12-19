@@ -94,7 +94,7 @@ export default function ClientCall() {
           </p>
         </div>
         <select
-          className="call-select"
+          className="ds-input"
           aria-label="Choose client"
           value={clientId}
           onChange={(e) => navigate(`/clients/${e.target.value}/call`)}
@@ -130,10 +130,10 @@ export default function ClientCall() {
 
         <div className="call-mods">
           {mods.map((m) => (
-            <div className="call-mod" key={m.id}>
-              <strong>{m.open}</strong>
-              <span>{m.label} open{m.quiet ? ` · ${m.quiet} with client` : ""}</span>
-            </div>
+            <Card key={m.id} title={m.label}>
+              <p className="call-count">{m.open}</p>
+              <p className="call-by">{m.quiet ? `${m.quiet} with client` : "open"}</p>
+            </Card>
           ))}
         </div>
       </div>
